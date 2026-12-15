@@ -1,0 +1,163 @@
+{
+  "experimental_question": "Does unigram+bigram TF-IDF improve logistic-regression sentiment classification on a predefined IMDb negation subset versus unigram TF-IDF?",
+  "meaningful_effect_threshold": "A negation-subset macro-F1 increase of at least 0.01 is treated as practically meaningful; improvement is not required for credit.",
+  "negation_definition": "Case-insensitive token match for no, not, never, neither, nor, cannot, or a preserved contraction ending in n't.",
+  "split_sizes": {
+    "train": 19923,
+    "development": 4981,
+    "test": 24678,
+    "negation_test": 21588
+  },
+  "duplicate_check": {
+    "within_train_duplicates_removed": 96,
+    "within_test_duplicates_removed": 199,
+    "train_test_overlaps_removed_from_test": 123
+  },
+  "seed": 17,
+  "baseline": {
+    "ngram_range": [
+      1,
+      1
+    ],
+    "vocabulary_size": 43219,
+    "development_trials": [
+      {
+        "C": 0.25,
+        "dev_macro_f1": 0.8694081865314066
+      },
+      {
+        "C": 1.0,
+        "dev_macro_f1": 0.8865268115645467
+      },
+      {
+        "C": 4.0,
+        "dev_macro_f1": 0.8913485763476239
+      }
+    ],
+    "selected_C": 4.0,
+    "development": {
+      "macro_f1": 0.8913485763476239,
+      "accuracy": 0.8913872716322023,
+      "confusion_matrix": [
+        [
+          2173,
+          313
+        ],
+        [
+          228,
+          2267
+        ]
+      ]
+    },
+    "test_overall": {
+      "macro_f1": 0.8887237132554916,
+      "accuracy": 0.8887268011994489,
+      "confusion_matrix": [
+        [
+          10901,
+          1365
+        ],
+        [
+          1381,
+          11031
+        ]
+      ]
+    },
+    "test_negation": {
+      "macro_f1": 0.8878381574792913,
+      "accuracy": 0.8880396516583287,
+      "confusion_matrix": [
+        [
+          10043,
+          1166
+        ],
+        [
+          1251,
+          9128
+        ]
+      ]
+    }
+  },
+  "proposed": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "vocabulary_size": 100000,
+    "development_trials": [
+      {
+        "C": 0.25,
+        "dev_macro_f1": 0.8740221407483215
+      },
+      {
+        "C": 1.0,
+        "dev_macro_f1": 0.8927485145257128
+      },
+      {
+        "C": 4.0,
+        "dev_macro_f1": 0.9009970594231806
+      }
+    ],
+    "selected_C": 4.0,
+    "development": {
+      "macro_f1": 0.9009970594231806,
+      "accuracy": 0.9010238907849829,
+      "confusion_matrix": [
+        [
+          2203,
+          283
+        ],
+        [
+          210,
+          2285
+        ]
+      ]
+    },
+    "test_overall": {
+      "macro_f1": 0.9053690418150422,
+      "accuracy": 0.9053813112894076,
+      "confusion_matrix": [
+        [
+          11031,
+          1235
+        ],
+        [
+          1100,
+          11312
+        ]
+      ]
+    },
+    "test_negation": {
+      "macro_f1": 0.9048644963944124,
+      "accuracy": 0.9049935149156939,
+      "confusion_matrix": [
+        [
+          10166,
+          1043
+        ],
+        [
+          1008,
+          9371
+        ]
+      ]
+    }
+  },
+  "negation_macro_f1_difference": 0.017026338915121064,
+  "paired_bootstrap": {
+    "resampling_unit": "test document in the predefined negation subset",
+    "iterations": 5000,
+    "accuracy_difference": 0.016953863257365254,
+    "percentile_95_ci": [
+      0.013942931258106417,
+      0.019872151195108434
+    ]
+  },
+  "saved_disagreements": 1267,
+  "runtime_seconds": 197.995936111,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "scikit_learn": "1.6.1",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  }
+}
