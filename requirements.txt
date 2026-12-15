@@ -3,4 +3,5 @@ scikit-learn==1.6.1
 matplotlib==3.10.0
 tensorflow-datasets==4.9.7
 joblib==1.4.2
+importlib_resources==6.5.2
 

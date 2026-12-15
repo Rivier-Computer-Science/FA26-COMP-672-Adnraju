@@ -27,8 +27,8 @@ Python 3.11-3.13 on a CPU is sufficient.
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python src/run_experiment.py --output-dir results
-python src/predict.py "The film was not bad at all." --artifacts results
+python run_experiment.py --output-dir results
+python predict.py "The film was not bad at all." --artifacts results
 ```
 
 TensorFlow Datasets downloads the public IMDb review dataset on the first run.
@@ -48,6 +48,16 @@ The `results/` directory contains:
 - `disagreement_examples.csv`: inspectable model disagreements.
 - `macro_f1_comparison.png`: principal results figure.
 - fitted vectorizers and logistic-regression models for inference.
+
+## Measured results
+
+The experiment retained 19,923 training reviews, 4,981 development reviews,
+and 24,678 test reviews after duplicate removal. The predefined negation subset
+contained 21,588 test reviews. The unigram baseline reached 0.8878 macro F1 on
+that subset, while the unigram-and-bigram model reached 0.9049, a gain of
+0.0170. A 5,000-sample paired document bootstrap estimated the accuracy gain as
+0.0170 with a 95% percentile interval of [0.0139, 0.0199]. The gain exceeded the
+predeclared 0.01 practical threshold.
 
 The paired bootstrap resamples test documents in the negation subset and
 estimates uncertainty in proposed-minus-baseline accuracy. A macro-F1 increase
